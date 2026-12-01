@@ -1,0 +1,1430 @@
+
+/* =========================================
+   WANYPOSIE — INTEREST JOURNAL
+   Theme: Dark Mocha / Copper / Champagne
+========================================= */
+
+:root {
+    --interest-bg: #171310;
+    --interest-panel: #241c17;
+    --interest-panel-light: #30241d;
+    --interest-paper: #e9dcc9;
+    --interest-cream: #f4eadc;
+    --interest-muted: #bcae9e;
+    --interest-gold: #dfc39a;
+    --interest-copper: #b97855;
+    --interest-line: rgba(231, 210, 184, 0.2);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.interest-page {
+    background: var(--interest-bg);
+    color: var(--interest-cream);
+    overflow-x: hidden;
+    font-family: "DM Sans", sans-serif;
+}
+
+.interest-page * {
+    box-sizing: border-box;
+}
+
+.interest-page img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.interest-page a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.interest-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(185, 120, 85, 0.13),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 85% 45%,
+            rgba(223, 195, 154, 0.07),
+            transparent 30%
+        ),
+        #171310;
+}
+
+.interest-page .section-container {
+    width: min(1160px, 90%);
+    margin-inline: auto;
+}
+
+.interest-page .eyebrow {
+    color: var(--interest-copper);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   HERO — JOURNAL COVER
+========================================= */
+
+.journal-hero {
+    width: min(1160px, 90%);
+    min-height: 690px;
+    margin: 35px auto 90px;
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: center;
+    gap: 65px;
+    position: relative;
+}
+
+.journal-hero-content {
+    padding: 40px 0;
+}
+
+.journal-hero-content h1 {
+    margin: 22px 0;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(65px, 9vw, 112px);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -2px;
+}
+
+.journal-hero-content h1 span {
+    display: block;
+    color: var(--interest-gold);
+}
+
+.hero-description {
+    max-width: 440px;
+    color: var(--interest-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.journal-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 28px;
+    padding: 15px 22px;
+    border: 1px solid var(--interest-copper);
+    color: var(--interest-cream);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: 0.3s ease;
+}
+
+.journal-button span {
+    color: var(--interest-gold);
+    font-size: 18px;
+}
+
+.journal-button:hover {
+    background: var(--interest-copper);
+    transform: translateY(-3px);
+}
+
+
+/* Journal cover */
+
+.journal-cover {
+    width: 100%;
+    max-width: 430px;
+    min-height: 520px;
+    justify-self: center;
+    padding: 25px;
+    position: relative;
+    background:
+        linear-gradient(
+            145deg,
+            #6e4a35,
+            #38261d 55%,
+            #241913
+        );
+    border: 1px solid rgba(223, 195, 154, 0.5);
+    border-radius: 5px 16px 16px 5px;
+    box-shadow:
+        18px 22px 45px rgba(0, 0, 0, 0.38),
+        inset 7px 0 12px rgba(0, 0, 0, 0.25);
+    transform: rotate(2deg);
+}
+
+.journal-cover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 17px;
+    width: 2px;
+    background: rgba(223, 195, 154, 0.25);
+}
+
+.cover-top,
+.cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    color: var(--interest-gold);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.cover-photo {
+    height: 245px;
+    margin: 30px 0 22px;
+    padding: 8px;
+    background: #e8ddcb;
+    transform: rotate(-2deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.cover-photo img {
+    filter: sepia(12%) brightness(0.9);
+}
+
+.cover-title {
+    text-align: center;
+    color: var(--interest-paper);
+}
+
+.cover-title > span {
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.cover-title h2 {
+    margin: 8px 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 53px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.cover-title p {
+    color: var(--interest-gold);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.cover-bottom {
+    margin-top: 30px;
+}
+
+.hero-side-note {
+    position: absolute;
+    right: -35px;
+    bottom: 65px;
+    writing-mode: vertical-rl;
+    color: var(--interest-muted);
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.journal-intro {
+    display: grid;
+    grid-template-columns: 0.65fr 1.35fr;
+    gap: 60px;
+    padding: 65px 0 110px;
+    border-top: 1px solid var(--interest-line);
+    border-bottom: 1px solid var(--interest-line);
+}
+
+.intro-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    color: var(--interest-copper);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.intro-label span:last-child {
+    font-size: 25px;
+}
+
+.intro-content h2 {
+    max-width: 600px;
+    margin: 0 0 25px;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.intro-content h2 em {
+    display: block;
+    color: var(--interest-gold);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.intro-content p {
+    max-width: 680px;
+    color: var(--interest-muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* =========================================
+   CHAPTER SECTION HEADING
+========================================= */
+
+.interest-chapters {
+    padding-top: 100px;
+}
+
+.section-heading {
+    margin-bottom: 90px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 15px 0;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(45px, 7vw, 82px);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.section-heading h2 span {
+    color: var(--interest-gold);
+}
+
+.section-heading > p:last-child {
+    color: var(--interest-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   JOURNAL CHAPTER BASE
+========================================= */
+
+.journal-chapter {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 45px;
+    padding: 65px 0 85px;
+    border-top: 1px solid var(--interest-line);
+}
+
+.chapter-number {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--interest-copper);
+    position: relative;
+}
+
+.chapter-number span {
+    font-size: 8px;
+    letter-spacing: 2px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.chapter-number strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 50px;
+    font-weight: 500;
+}
+
+.chapter-content {
+    min-width: 0;
+}
+
+.chapter-heading {
+    margin-bottom: 22px;
+}
+
+.chapter-category {
+    margin-bottom: 12px;
+    color: var(--interest-copper);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.chapter-heading h3 {
+    margin: 0;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 400;
+    line-height: 0.98;
+}
+
+.chapter-description {
+    max-width: 750px;
+    color: var(--interest-muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* =========================================
+   CHAPTER 01 — ADVENTURE POLAROIDS
+========================================= */
+
+.adventure-grid {
+    min-height: 420px;
+    margin-top: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.polaroid {
+    width: 30%;
+    max-width: 250px;
+    height: 310px;
+    padding: 10px 10px 42px;
+    background: #e9dfd0;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    transition: transform 0.35s ease;
+}
+
+.polaroid img {
+    filter: sepia(12%) saturate(0.85);
+}
+
+.polaroid figcaption {
+    padding-top: 9px;
+    color: #554335;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    font-style: italic;
+    text-align: center;
+}
+
+.polaroid-one {
+    transform: rotate(-7deg) translateY(15px);
+}
+
+.polaroid-two {
+    transform: rotate(3deg) translateY(-18px);
+}
+
+.polaroid-three {
+    transform: rotate(7deg) translateY(12px);
+}
+
+.polaroid:hover {
+    z-index: 2;
+    transform: rotate(0deg) translateY(-12px) scale(1.04);
+}
+
+
+/* =========================================
+   CHAPTER 02 — MARTIAL ARTS
+========================================= */
+
+.martial-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.martial-story .chapter-description {
+    margin-top: 0;
+}
+
+.martial-photo {
+    height: 460px;
+    padding: 10px;
+    background: #e8ddcb;
+    transform: rotate(2deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+.martial-photo img {
+    height: calc(100% - 30px);
+    filter: sepia(10%);
+}
+
+.photo-caption {
+    display: block;
+    padding-top: 8px;
+    color: #5a4534;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.memory-note {
+    margin: 30px 0;
+    padding: 22px;
+    border-left: 2px solid var(--interest-copper);
+    background: rgba(185, 120, 85, 0.08);
+}
+
+.note-title {
+    color: var(--interest-gold);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.memory-note p {
+    margin-bottom: 0;
+    color: var(--interest-paper);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.timeline {
+    margin-top: 30px;
+    padding-left: 20px;
+    border-left: 1px solid var(--interest-copper);
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 22px 15px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--interest-copper);
+}
+
+.timeline-item span {
+    color: var(--interest-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.timeline-item p {
+    margin: 5px 0 0;
+    color: var(--interest-muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   CHAPTER 03 — PHOTO DUMP
+========================================= */
+
+.photo-dump {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 0.8fr;
+    grid-template-rows: 210px 210px;
+    gap: 15px;
+}
+
+.dump-photo {
+    min-width: 0;
+    margin: 0;
+    padding: 8px 8px 28px;
+    background: #e8ddcb;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.dump-photo img {
+    filter: sepia(10%) saturate(0.85);
+}
+
+.dump-photo figcaption {
+    padding-top: 6px;
+    color: #584332;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.dump-large {
+    grid-row: span 2;
+    transform: rotate(-2deg);
+}
+
+.dump-small:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.dump-small:nth-child(3) {
+    transform: rotate(-1deg);
+}
+
+.dump-wide {
+    grid-column: 2 / 4;
+    transform: rotate(1deg);
+}
+
+.dump-photo:hover {
+    z-index: 2;
+    transform: translateY(-7px) rotate(0deg);
+}
+
+
+/* =========================================
+   CHAPTER 04 — BAKING
+========================================= */
+
+.baking-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+    margin-top: 35px;
+}
+
+.baking-photo {
+    height: 390px;
+    padding: 10px;
+    background: #e8ddcb;
+    transform: rotate(-2deg);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.baking-photo img {
+    filter: sepia(8%);
+}
+
+.baking-story .chapter-description {
+    margin-top: 0;
+}
+
+.baking-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.baking-gallery img {
+    height: 180px;
+    padding: 7px;
+    background: #e8ddcb;
+    filter: sepia(10%);
+    transition: transform 0.3s ease;
+}
+
+.baking-gallery img:nth-child(1) {
+    transform: rotate(-3deg);
+}
+
+.baking-gallery img:nth-child(2) {
+    transform: translateY(-12px) rotate(2deg);
+}
+
+.baking-gallery img:nth-child(3) {
+    transform: rotate(-1deg);
+}
+
+.baking-gallery img:hover {
+    transform: translateY(-8px) rotate(0deg);
+}
+
+
+/* =========================================
+   CHAPTER 05 — FLIP CARDS
+========================================= */
+
+.creative-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.flip-card {
+    height: 360px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.75s ease;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card:focus-within .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-card-front {
+    padding: 12px;
+    background: #e8ddcb;
+    color: #3a2a20;
+}
+
+.flip-card-front img {
+    height: 72%;
+    filter: sepia(10%);
+}
+
+.flip-card-front > span {
+    display: block;
+    margin-top: 10px;
+    color: #946044;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.flip-card-front h4 {
+    margin: 3px 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+}
+
+.flip-card-front small {
+    color: #78634f;
+    font-size: 9px;
+}
+
+.flip-card-back {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px;
+    background:
+        linear-gradient(
+            145deg,
+            #79543c,
+            #30221b
+        );
+    border: 1px solid var(--interest-gold);
+    color: var(--interest-cream);
+    text-align: center;
+    transform: rotateY(180deg);
+}
+
+.flip-card-back span {
+    color: var(--interest-gold);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.flip-card-back h4 {
+    margin: 18px 0 10px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.flip-card-back p {
+    color: #e1d1bf;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   FINAL JOURNAL PAGE
+========================================= */
+
+.journal-ending {
+    margin-top: 90px;
+    padding: 100px 20px;
+    background:
+        linear-gradient(
+            rgba(23, 19, 16, 0.88),
+            rgba(23, 19, 16, 0.94)
+        ),
+        url("images/journal-ending.jpg") center / cover no-repeat;
+    border-top: 1px solid var(--interest-line);
+    border-bottom: 1px solid var(--interest-line);
+    text-align: center;
+}
+
+.ending-inner {
+    width: min(760px, 90%);
+    margin: auto;
+}
+
+.ending-inner h2 {
+    margin: 25px 0;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(45px, 7vw, 80px);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.ending-inner h2 em {
+    display: block;
+    margin-top: 12px;
+    color: var(--interest-gold);
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+}
+
+.ending-inner > p:not(.eyebrow) {
+    color: var(--interest-muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.ending-signature {
+    display: block;
+    margin: 35px 0;
+    color: var(--interest-gold);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-style: italic;
+}
+
+.back-to-top {
+    display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--interest-copper);
+    color: var(--interest-cream);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.back-to-top:hover {
+    color: var(--interest-gold);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.interest-page .footer {
+    padding: 45px 5%;
+    border-top: 1px solid var(--interest-line);
+    background: #120f0d;
+}
+
+.interest-page .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.interest-page .footer-logo {
+    color: var(--interest-gold);
+    font-family: "Anton", sans-serif;
+    font-size: 32px;
+    text-decoration: none;
+}
+
+.interest-page .footer-content p {
+    color: var(--interest-muted);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.interest-page .footer-content > span {
+    color: #85776a;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   LIGHT MODE
+========================================= */
+
+.interest-page[data-theme="light"] {
+    --interest-bg: #eee5d8;
+    --interest-panel: #e4d7c6;
+    --interest-panel-light: #d9c8b4;
+    --interest-cream: #30231b;
+    --interest-muted: #746456;
+    --interest-gold: #9b6d45;
+    --interest-copper: #a66e4b;
+    --interest-line: rgba(91, 65, 44, 0.2);
+
+    background: var(--interest-bg);
+    color: var(--interest-cream);
+}
+
+.interest-page[data-theme="light"] .interest-background {
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(185, 120, 85, 0.12),
+            transparent 32%
+        ),
+        #eee5d8;
+}
+
+.interest-page[data-theme="light"] .journal-cover {
+    background: linear-gradient(
+        145deg,
+        #c8a98a,
+        #8f6b4e 55%,
+        #62432f
+    );
+}
+
+.interest-page[data-theme="light"] .journal-ending {
+    background:
+        linear-gradient(
+            rgba(238, 229, 216, 0.87),
+            rgba(238, 229, 216, 0.94)
+        ),
+        url("images/journal-ending.jpg") center / cover no-repeat;
+}
+
+.interest-page[data-theme="light"] .interest-page .footer,
+.interest-page[data-theme="light"] .footer {
+    background: #e2d5c4;
+}
+
+.interest-page[data-theme="light"] .flip-card-back {
+    background: linear-gradient(
+        145deg,
+        #b58a67,
+        #74543d
+    );
+    color: #fff5e8;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .journal-hero {
+        min-height: auto;
+        grid-template-columns: 1fr 0.8fr;
+        gap: 30px;
+        margin-top: 50px;
+    }
+
+    .journal-cover {
+        min-height: 440px;
+    }
+
+    .cover-photo {
+        height: 200px;
+    }
+
+    .cover-title h2 {
+        font-size: 42px;
+    }
+
+    .hero-side-note {
+        right: -15px;
+    }
+
+    .journal-intro {
+        gap: 35px;
+    }
+
+    .journal-chapter {
+        grid-template-columns: 65px 1fr;
+        gap: 25px;
+    }
+
+    .martial-layout,
+    .baking-layout {
+        gap: 25px;
+    }
+
+    .martial-photo {
+        height: 390px;
+    }
+
+    .creative-cards {
+        gap: 14px;
+    }
+
+    .flip-card {
+        height: 320px;
+    }
+
+    .flip-card-back {
+        padding: 20px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .interest-page .section-container {
+        width: 88%;
+    }
+
+    .journal-hero {
+        width: 88%;
+        grid-template-columns: 1fr;
+        gap: 45px;
+        margin: 35px auto 65px;
+    }
+
+    .journal-hero-content {
+        padding: 20px 0 0;
+    }
+
+    .journal-hero-content h1 {
+        font-size: clamp(60px, 16vw, 85px);
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .journal-cover {
+        width: 85%;
+        min-height: 450px;
+    }
+
+    .cover-photo {
+        height: 210px;
+    }
+
+    .hero-side-note {
+        display: none;
+    }
+
+    .journal-intro {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 50px 0 65px;
+    }
+
+    .intro-content h2 {
+        font-size: 48px;
+    }
+
+    .intro-content p {
+        font-size: 12px;
+    }
+
+    .interest-chapters {
+        padding-top: 70px;
+    }
+
+    .section-heading {
+        margin-bottom: 55px;
+    }
+
+    .section-heading h2 {
+        font-size: 52px;
+    }
+
+    .journal-chapter {
+        grid-template-columns: 38px 1fr;
+        gap: 15px;
+        padding: 45px 0 60px;
+    }
+
+    .chapter-number strong {
+        font-size: 35px;
+    }
+
+    .chapter-number span {
+        font-size: 7px;
+    }
+
+    .chapter-heading h3 {
+        font-size: 44px;
+    }
+
+    .chapter-description {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    /* Adventure polaroids */
+
+    .adventure-grid {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        padding: 15px 0;
+    }
+
+    .polaroid {
+        width: 100%;
+        height: 230px;
+        padding: 7px 7px 35px;
+    }
+
+    .polaroid-one {
+        transform: rotate(-4deg);
+    }
+
+    .polaroid-two {
+        transform: rotate(4deg) translateY(15px);
+    }
+
+    .polaroid-three {
+        grid-column: 1 / 3;
+        width: 65%;
+        height: 250px;
+        justify-self: center;
+        transform: rotate(-2deg);
+    }
+
+    .polaroid figcaption {
+        font-size: 12px;
+    }
+
+    /* Martial arts */
+
+    .martial-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .martial-photo {
+        width: 85%;
+        height: 380px;
+        justify-self: center;
+    }
+
+    .memory-note {
+        padding: 17px;
+    }
+
+    .memory-note p {
+        font-size: 19px;
+    }
+
+    /* Photo dump */
+
+    .photo-dump {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 180px 180px;
+        gap: 12px;
+    }
+
+    .dump-large {
+        grid-column: 1 / 3;
+        grid-row: auto;
+    }
+
+    .dump-small {
+        grid-column: auto;
+    }
+
+    .dump-wide {
+        grid-column: 1 / 3;
+    }
+
+    .dump-photo {
+        padding: 6px 6px 24px;
+    }
+
+    .dump-photo figcaption {
+        font-size: 10px;
+    }
+
+    /* Baking */
+
+    .baking-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .baking-photo {
+        height: 300px;
+        width: 90%;
+        justify-self: center;
+    }
+
+    .baking-gallery {
+        gap: 9px;
+        margin-top: 30px;
+    }
+
+    .baking-gallery img {
+        height: 110px;
+        padding: 5px;
+    }
+
+    /* Flip cards */
+
+    .creative-cards {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .flip-card {
+        height: 390px;
+        max-width: 330px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .flip-card-front img {
+        height: 75%;
+    }
+
+    .flip-card-back {
+        padding: 30px;
+    }
+
+    .flip-card-back h4 {
+        font-size: 32px;
+    }
+
+    /* Ending */
+
+    .journal-ending {
+        margin-top: 55px;
+        padding: 75px 15px;
+    }
+
+    .ending-inner h2 {
+        font-size: 48px;
+    }
+
+    .ending-inner > p:not(.eyebrow) {
+        font-size: 12px;
+    }
+
+    .interest-page .footer {
+        padding: 35px 5%;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .interest-page *,
+    .interest-page *::before,
+    .interest-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
+
+/* =========================================
+   CHAPTER 06 — MY LITTLE TREATS COLLAGE
+========================================= */
+
+.treats-section {
+    padding-top: 85px;
+    padding-bottom: 90px;
+    border-top: 1px solid var(--interest-line);
+}
+
+.treats-heading {
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.treats-heading h2 {
+    margin: 15px 0;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(45px, 7vw, 75px);
+    font-weight: 400;
+}
+
+.treats-heading h2 span {
+    color: var(--interest-gold);
+}
+
+.treats-heading > p:last-child {
+    max-width: 550px;
+    margin: auto;
+    color: var(--interest-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.treats-collage {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 190px;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.treat-photo {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 9px 9px 34px;
+    background: #e8ddcb;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    transition: transform 0.35s ease;
+}
+
+.treat-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.treat-photo figcaption {
+    position: absolute;
+    right: 5px;
+    bottom: 8px;
+    left: 5px;
+    color: #584332;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+}
+
+.treat-one {
+    grid-column: span 2;
+    grid-row: span 2;
+    transform: rotate(-2deg);
+}
+
+.treat-two {
+    transform: rotate(2deg);
+}
+
+.treat-three {
+    transform: rotate(-1deg);
+}
+
+.treat-four {
+    transform: rotate(2deg);
+}
+
+.treat-five {
+    grid-row: span 2;
+    transform: rotate(2deg);
+}
+
+.treat-six {
+    transform: rotate(-2deg);
+}
+
+.treat-seven {
+    transform: rotate(1deg);
+}
+
+.treat-eight {
+    transform: rotate(-2deg);
+}
+
+.treat-nine {
+    transform: rotate(2deg);
+}
+
+.treat-ten {
+    transform: rotate(-1deg);
+}
+
+.treat-photo:hover {
+    z-index: 3;
+    transform: translateY(-8px) rotate(0deg) scale(1.03);
+}
+
+.treats-note {
+    margin-top: 45px;
+    color: var(--interest-gold);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .treats-collage {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 170px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .treats-section {
+        padding-top: 60px;
+        padding-bottom: 65px;
+    }
+
+    .treats-heading h2 {
+        font-size: 48px;
+    }
+
+    .treats-collage {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 155px;
+        gap: 13px;
+    }
+
+    .treat-one {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .treat-five {
+        grid-row: span 2;
+    }
+
+    .treat-photo {
+        padding: 6px 6px 27px;
+    }
+
+    .treat-photo figcaption {
+        bottom: 5px;
+        font-size: 11px;
+    }
+
+    .treats-note {
+        font-size: 19px;
+    }
+}

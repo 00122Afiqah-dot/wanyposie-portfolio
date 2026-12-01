@@ -1,0 +1,1225 @@
+
+/* =========================================================
+   WANYPOSIE — MEMORY JOURNAL GALLERY
+   3D scrapbook / Polaroid / Memory popup
+========================================================= */
+
+.gallery-page {
+    overflow-x: hidden;
+}
+
+/* HERO */
+
+.gallery-hero {
+    min-height: 470px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 110px 8% 90px;
+    background:
+        radial-gradient(ellipse at 50% 55%, rgba(193,139,99,.17), transparent 48%),
+        linear-gradient(135deg, rgba(23,19,16,.96), rgba(43,33,27,.88));
+    border-bottom: 1px solid rgba(233,221,206,.14);
+}
+
+.gallery-hero::before,
+.gallery-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(193,139,99,.16);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.gallery-hero::before {
+    width: min(620px,75vw);
+    aspect-ratio: 1;
+    top: -44%;
+    right: -8%;
+}
+
+.gallery-hero::after {
+    width: min(420px,58vw);
+    aspect-ratio: 1;
+    bottom: -65%;
+    left: -5%;
+}
+
+.gallery-hero-inner {
+    width: min(900px,100%);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.gallery-eyebrow,
+.gallery-section-label {
+    color: var(--copper,#C18B63);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.gallery-eyebrow {
+    margin-bottom: 22px;
+}
+
+.gallery-hero h1 {
+    color: var(--cream,#F4ECE2);
+    font-family: 'Anton',sans-serif;
+    font-size: clamp(54px,9vw,112px);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: .015em;
+}
+
+.gallery-hero h1 span {
+    display: block;
+    color: var(--mocha,#B18B69);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 1.02em;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -.035em;
+}
+
+.gallery-subtitle {
+    max-width: 510px;
+    margin: 24px auto 27px;
+    color: var(--beige,#E9DDCE);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.gallery-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--copper,#C18B63);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: gap .25s ease;
+}
+
+.gallery-scroll:hover {
+    gap: 19px;
+}
+
+.gallery-scroll span {
+    font-size: 16px;
+}
+
+.gallery-watermark {
+    position: absolute;
+    right: 8%;
+    bottom: 8%;
+    color: rgba(223,189,152,.07);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(90px,18vw,230px);
+    font-style: italic;
+    line-height: .7;
+    pointer-events: none;
+}
+
+.hero-sticker {
+    position: absolute;
+    color: #C18B63;
+    opacity: .65;
+    pointer-events: none;
+}
+
+.hero-sticker-one {
+    top: 23%;
+    left: 15%;
+    font-size: 42px;
+    transform: rotate(-15deg);
+}
+
+.hero-sticker-two {
+    right: 17%;
+    top: 28%;
+    font-size: 35px;
+    transform: rotate(15deg);
+}
+
+.hero-sticker-three {
+    bottom: 20%;
+    left: 24%;
+    font-size: 28px;
+}
+
+/* INTRO */
+
+.journal-intro {
+    width: min(1150px,88%);
+    margin: 0 auto;
+    padding: 100px 0 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+}
+
+.gallery-section-label {
+    margin-bottom: 15px;
+}
+
+.gallery-display-heading {
+    color: var(--cream,#F4ECE2);
+    font-family: 'Anton',sans-serif;
+    font-size: clamp(36px,5vw,66px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.gallery-display-heading em {
+    color: var(--mocha,#B18B69);
+    font-family: 'Cormorant Garamond',serif;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.journal-intro-note {
+    max-width: 300px;
+    color: var(--muted,#B9A99A);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* JOURNAL STAGE */
+
+.journal-stage {
+    position: relative;
+    width: min(1100px,94%);
+    margin: 20px auto 120px;
+    padding: 65px 25px 35px;
+    perspective: 1800px;
+}
+
+.journal-shadow {
+    position: absolute;
+    width: 80%;
+    height: 45px;
+    bottom: 90px;
+    left: 10%;
+    background: rgba(0,0,0,.48);
+    filter: blur(25px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.memory-book {
+    position: relative;
+    width: min(900px,100%);
+    min-height: 660px;
+    margin: 0 auto;
+    padding: 18px;
+    background: #60432F;
+    border-radius: 8px 17px 17px 8px;
+    box-shadow:
+        0 35px 65px rgba(0,0,0,.45),
+        0 8px 0 #3C2A20,
+        0 13px 0 #755239,
+        0 17px 0 #38271D;
+    transform: rotateX(2deg) rotateZ(-.5deg);
+    transform-style: preserve-3d;
+    transition: transform .5s ease;
+}
+
+.memory-book:hover {
+    transform: rotateX(0deg) rotateZ(0deg) translateY(-5px);
+}
+
+.book-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 33px;
+    z-index: 5;
+    background: linear-gradient(90deg,#3A281D,#8C6547,#503522);
+    border-radius: 8px 0 0 8px;
+    box-shadow: inset -5px 0 8px rgba(0,0,0,.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-spine span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: #E6C8A9;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+/* JOURNAL PAGES */
+
+.journal-page {
+    position: relative;
+    display: none;
+    min-height: 625px;
+    overflow: hidden;
+    padding: 38px 42px 30px 58px;
+    background:
+        radial-gradient(ellipse at 15% 15%,rgba(255,255,255,.75),transparent 45%),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 30px,
+            rgba(140,106,78,.055) 31px
+        ),
+        #F0E4D3;
+    color: #493528;
+    border-radius: 3px 10px 10px 3px;
+    box-shadow:
+        inset 8px 0 15px rgba(91,58,36,.12),
+        inset 0 0 30px rgba(91,58,36,.07);
+    animation: pageReveal .55s ease both;
+}
+
+.journal-page.active {
+    display: block;
+}
+
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: rotateY(-8deg) translateX(12px);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(0) translateX(0);
+    }
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 13px;
+    border-bottom: 1px dashed rgba(112,79,54,.32);
+    color: #9B7253;
+    font-family: 'DM Sans',sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.page-title {
+    margin-top: 25px;
+    color: #493528;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(30px,4vw,43px);
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.page-description {
+    margin-top: 7px;
+    color: #927963;
+    font-family: 'DM Sans',sans-serif;
+    font-size: 10px;
+    letter-spacing: .3px;
+}
+
+/* POLAROID GRID */
+
+.polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    align-items: center;
+    margin-top: 45px;
+    padding: 10px 4px 25px;
+}
+
+.journal-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 8px 12px;
+    border: 0;
+    background: #FFFDF8;
+    box-shadow: 0 7px 14px rgba(63,42,28,.20);
+    cursor: zoom-in;
+    transition: transform .35s ease,box-shadow .35s ease;
+}
+
+.journal-photo img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #D8C5B0;
+}
+
+.photo-caption {
+    display: block;
+    min-height: 32px;
+    padding-top: 10px;
+    color: #795C45;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 600;
+    text-align: center;
+}
+
+.photo-one { transform: rotate(-5deg); }
+.photo-two { transform: rotate(4deg) translateY(12px); }
+.photo-three { transform: rotate(-3deg) translateY(-5px); }
+.photo-four { transform: rotate(5deg) translateY(9px); }
+
+.photo-five { transform: rotate(4deg); }
+.photo-six { transform: rotate(-5deg) translateY(10px); }
+.photo-seven { transform: rotate(3deg) translateY(-5px); }
+.photo-eight { transform: rotate(-4deg) translateY(10px); }
+
+.photo-nine { transform: rotate(-4deg) translateY(5px); }
+.photo-ten { transform: rotate(5deg); }
+.photo-eleven { transform: rotate(-3deg) translateY(10px); }
+.photo-twelve { transform: rotate(4deg) translateY(-5px); }
+
+.journal-photo:hover {
+    z-index: 8;
+    transform: rotate(0deg) translateY(-12px) scale(1.08);
+    box-shadow: 0 20px 35px rgba(63,42,28,.32);
+}
+
+/* WASHI TAPE */
+
+.photo-tape {
+    position: absolute;
+    z-index: 2;
+    top: -9px;
+    left: 50%;
+    width: 55px;
+    height: 18px;
+    transform: translateX(-50%) rotate(-5deg);
+    background: rgba(207,171,125,.72);
+    box-shadow: 0 2px 3px rgba(0,0,0,.08);
+}
+
+.tape-pink {
+    background: rgba(194,139,132,.70);
+    transform: translateX(-50%) rotate(5deg);
+}
+
+.tape-gold {
+    background: rgba(214,184,119,.78);
+    transform: translateX(-50%) rotate(-2deg);
+}
+
+/* STICKERS */
+
+.page-sticker {
+    position: absolute;
+    pointer-events: none;
+    color: #B27E5B;
+    opacity: .85;
+}
+
+.sticker-heart {
+    right: 28px;
+    top: 105px;
+    font-size: 32px;
+    transform: rotate(12deg);
+}
+
+.sticker-flower {
+    bottom: 58px;
+    left: 38px;
+    font-size: 27px;
+}
+
+.sticker-star {
+    right: 42px;
+    bottom: 68px;
+    font-size: 30px;
+    transform: rotate(12deg);
+}
+
+.page-footer {
+    position: absolute;
+    bottom: 20px;
+    left: 58px;
+    right: 35px;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(112,79,54,.32);
+    color: #9B8069;
+    font-family: 'DM Sans',sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* DECORATIVE STICKERS OUTSIDE BOOK */
+
+.journal-decoration {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    color: #C18B63;
+    text-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+.decoration-star {
+    top: 25px;
+    left: 10%;
+    font-size: 42px;
+    transform: rotate(14deg);
+}
+
+.decoration-heart {
+    top: 45%;
+    right: 3%;
+    font-size: 44px;
+    transform: rotate(12deg);
+}
+
+.decoration-flower {
+    bottom: 110px;
+    left: 5%;
+    font-size: 42px;
+}
+
+.decoration-sparkle {
+    right: 12%;
+    top: 10%;
+    font-size: 32px;
+}
+
+/* PAGE CONTROLS */
+
+.journal-controls {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 55px;
+}
+
+.journal-nav-button {
+    min-width: 130px;
+    padding: 13px 18px;
+    border: 1px solid rgba(193,139,99,.55);
+    border-radius: 30px;
+    color: var(--cream,#F4ECE2);
+    background: #34251D;
+    font-family: 'DM Sans',sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: background .25s ease,transform .25s ease;
+}
+
+.journal-nav-button:hover:not(:disabled) {
+    background: #8E6245;
+    transform: translateY(-3px);
+}
+
+.journal-nav-button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.journal-page-count {
+    color: var(--muted,#B9A99A);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.journal-page-count span {
+    color: var(--cream,#F4ECE2);
+    font-weight: 700;
+}
+
+.journal-page-count i {
+    padding: 0 6px;
+    color: var(--copper,#C18B63);
+    font-style: normal;
+}
+
+.journal-hint {
+    margin-top: 22px;
+    color: var(--muted,#B9A99A);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* PHOTO POPUP */
+
+.memory-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(10,8,7,.94);
+    backdrop-filter: blur(13px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease,visibility .3s ease;
+}
+
+.memory-lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.memory-popup {
+    width: min(550px,90vw);
+    padding: 18px 18px 22px;
+    background: #F0E4D3;
+    box-shadow: 0 25px 80px rgba(0,0,0,.5);
+    transform: translateY(25px) rotate(-2deg) scale(.94);
+    transition: transform .35s ease;
+}
+
+.memory-lightbox.is-open .memory-popup {
+    transform: translateY(0) rotate(0) scale(1);
+}
+
+.popup-photo-frame {
+    width: 100%;
+    padding: 10px;
+    background: #FFFDF8;
+}
+
+.popup-photo-frame img {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+.popup-caption {
+    padding-top: 17px;
+    text-align: center;
+}
+
+.popup-caption span {
+    color: #A67A56;
+    font-family: 'DM Sans',sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.popup-caption p {
+    margin-top: 7px;
+    color: #493528;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.memory-close {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(193,139,99,.6);
+    border-radius: 50%;
+    color: #F4ECE2;
+    background: rgba(36,27,22,.8);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.memory-close:hover {
+    background: #8E6245;
+}
+
+body.memory-popup-open {
+    overflow: hidden;
+}
+
+/* SOUNDTRACK */
+
+.gallery-soundtrack {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 8% 110px;
+    border-top: 1px solid rgba(233,221,206,.13);
+    border-bottom: 1px solid rgba(233,221,206,.13);
+    background:
+        radial-gradient(ellipse at 50% 0%,rgba(193,139,99,.12),transparent 65%);
+}
+
+.soundtrack-inner {
+    position: relative;
+    width: min(850px,100%);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.soundtrack-decoration {
+    margin-bottom: 20px;
+    color: var(--copper,#C18B63);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 55px;
+}
+
+.soundtrack-description {
+    max-width: 500px;
+    margin: 18px auto 35px;
+    color: var(--muted,#B9A99A);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.soundtrack-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: min(620px,100%);
+    margin: 0 auto;
+    padding: 24px;
+    border: 1px solid rgba(193,139,99,.3);
+    border-radius: 5px;
+    background: linear-gradient(135deg,#30231D,#211914);
+    box-shadow: 0 18px 45px rgba(0,0,0,.2);
+    text-align: left;
+}
+
+.soundtrack-art {
+    flex: 0 0 115px;
+    width: 115px;
+    height: 115px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid rgba(244,236,226,.28);
+    background:
+        radial-gradient(circle at 50% 40%,rgba(193,139,99,.45),transparent 65%),
+        #4C3528;
+    color: #F4E4D2;
+}
+
+.soundtrack-art span {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 43px;
+}
+
+.soundtrack-art small {
+    font-family: 'DM Sans',sans-serif;
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+.soundtrack-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.soundtrack-info > span {
+    color: var(--copper,#C18B63);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.soundtrack-info h3 {
+    margin-top: 8px;
+    color: #F4ECE2;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 30px;
+    font-style: italic;
+}
+
+.soundtrack-info p {
+    margin: 2px 0 14px;
+    color: #C7B5A4;
+    font-family: 'DM Sans',sans-serif;
+    font-size: 10px;
+}
+
+.soundtrack-info audio {
+    display: block;
+    width: 100%;
+    height: 38px;
+}
+
+.soundtrack-note {
+    margin-top: 23px;
+    color: var(--muted,#B9A99A);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+/* CLOSING */
+
+.gallery-closing {
+    padding: 85px 8% 115px;
+    text-align: center;
+}
+
+.gallery-closing .gallery-section-label {
+    margin-bottom: 19px;
+}
+
+.gallery-closing h2 {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.gallery-closing > p:last-child {
+    margin-top: 18px;
+    color: var(--muted,#B9A99A);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+/* FOOTER */
+
+.site-footer {
+    border-top: 1px solid rgba(233,221,206,.14);
+}
+
+.footer-inner {
+    width: min(1200px,88%);
+    min-height: 100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-logo {
+    color: var(--cream,#F4ECE2);
+    font-family: 'Anton',sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.footer-inner p,
+.footer-inner > a:last-child {
+    color: var(--muted,#B9A99A);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.footer-inner > a:last-child {
+    color: var(--copper,#C18B63);
+}
+
+
+/* LIGHT THEME */
+
+body[data-theme="light"] .gallery-page {
+    background: #F4EEE6;
+    color: #30231B;
+}
+
+body[data-theme="light"] .gallery-hero {
+    background:
+        radial-gradient(ellipse at 50% 55%, rgba(150,107,73,.13), transparent 48%),
+        linear-gradient(135deg, #F4EEE6, #E8D9C8);
+    border-bottom-color: rgba(91,65,47,.15);
+}
+
+body[data-theme="light"] .gallery-hero h1,
+body[data-theme="light"] .gallery-display-heading,
+body[data-theme="light"] .gallery-closing h2 {
+    color: #30231B;
+}
+
+body[data-theme="light"] .gallery-hero h1 span,
+body[data-theme="light"] .gallery-display-heading em {
+    color: #89664F;
+}
+
+body[data-theme="light"] .gallery-subtitle,
+body[data-theme="light"] .journal-intro-note,
+body[data-theme="light"] .soundtrack-description,
+body[data-theme="light"] .soundtrack-note,
+body[data-theme="light"] .gallery-closing > p:last-child {
+    color: #725D4B;
+}
+
+body[data-theme="light"] .journal-nav-button {
+    color: #F4ECE2;
+    background: #89664F;
+}
+
+body[data-theme="light"] .journal-page-count {
+    color: #725D4B;
+}
+
+body[data-theme="light"] .journal-page-count span {
+    color: #30231B;
+}
+
+body[data-theme="light"] .gallery-soundtrack {
+    background: #EDE2D6;
+    border-color: rgba(91,65,47,.15);
+}
+
+body[data-theme="light"] .soundtrack-card {
+    background: linear-gradient(135deg, #E1D0BE, #D5C0AA);
+    border-color: rgba(137,102,79,.4);
+}
+
+body[data-theme="light"] .soundtrack-info h3 {
+    color: #30231B;
+}
+
+body[data-theme="light"] .soundtrack-info p {
+    color: #725D4B;
+}
+
+body[data-theme="light"] .site-footer {
+    background: #EDE2D6;
+    border-top-color: rgba(91,65,47,.15);
+}
+
+body[data-theme="light"] .footer-logo {
+    color: #30231B;
+}
+
+body[data-theme="light"] .footer-inner p {
+    color: #725D4B;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .journal-intro {
+        width: 90%;
+    }
+
+    .memory-book {
+        min-height: 610px;
+    }
+
+    .journal-page {
+        min-height: 575px;
+        padding-right: 30px;
+    }
+
+    .polaroid-grid {
+        gap: 12px;
+    }
+
+    .journal-photo img {
+        height: 155px;
+    }
+
+    .photo-caption {
+        font-size: 10px;
+    }
+
+    .journal-stage {
+        width: 96%;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-hero {
+        min-height: 390px;
+        padding: 95px 7% 75px;
+    }
+
+    .gallery-subtitle {
+        font-size: 12px;
+    }
+
+    .hero-sticker-one {
+        left: 7%;
+        font-size: 30px;
+    }
+
+    .hero-sticker-two {
+        right: 8%;
+        font-size: 28px;
+    }
+
+    .journal-intro {
+        display: block;
+        padding: 70px 0 30px;
+    }
+
+    .journal-intro-note {
+        margin-top: 18px;
+    }
+
+    .journal-stage {
+        width: 100%;
+        margin-top: 0;
+        padding: 40px 12px 30px;
+        overflow: hidden;
+    }
+
+    .memory-book {
+        min-height: 670px;
+        padding: 9px;
+        border-radius: 5px 10px 10px 5px;
+        transform: none;
+    }
+
+    .memory-book:hover {
+        transform: none;
+    }
+
+    .book-spine {
+        width: 19px;
+    }
+
+    .book-spine span {
+        font-size: 8px;
+    }
+
+    .journal-page {
+        min-height: 650px;
+        padding: 25px 14px 35px 28px;
+    }
+
+    .page-heading {
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+
+    .page-title {
+        margin-top: 20px;
+        font-size: 31px;
+    }
+
+    .page-description {
+        font-size: 9px;
+        line-height: 1.6;
+    }
+
+    .polaroid-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 28px 18px;
+        margin-top: 35px;
+        padding: 8px 4px 15px;
+    }
+
+    .journal-photo {
+        padding: 6px 6px 9px;
+    }
+
+    .journal-photo img {
+        height: 155px;
+    }
+
+    .photo-caption {
+        min-height: 27px;
+        padding-top: 8px;
+        font-size: 9px;
+    }
+
+    .photo-one,
+    .photo-five,
+    .photo-nine {
+        transform: rotate(-4deg);
+    }
+
+    .photo-two,
+    .photo-six,
+    .photo-ten {
+        transform: rotate(4deg) translateY(9px);
+    }
+
+    .photo-three,
+    .photo-seven,
+    .photo-eleven {
+        transform: rotate(3deg);
+    }
+
+    .photo-four,
+    .photo-eight,
+    .photo-twelve {
+        transform: rotate(-3deg) translateY(8px);
+    }
+
+    .journal-photo:hover {
+        transform: rotate(0) scale(1.04);
+    }
+
+    .page-footer {
+        left: 28px;
+        right: 15px;
+        bottom: 14px;
+        font-size: 5px;
+        letter-spacing: 1px;
+    }
+
+    .page-sticker {
+        font-size: 22px;
+    }
+
+    .sticker-heart {
+        right: 12px;
+        top: 90px;
+    }
+
+    .sticker-flower {
+        left: 24px;
+        bottom: 45px;
+    }
+
+    .sticker-star {
+        right: 20px;
+        bottom: 45px;
+    }
+
+    .journal-controls {
+        gap: 12px;
+        margin-top: 40px;
+    }
+
+    .journal-nav-button {
+        min-width: 0;
+        padding: 12px 13px;
+        font-size: 7px;
+    }
+
+    .journal-page-count {
+        font-size: 8px;
+        white-space: nowrap;
+    }
+
+    .journal-decoration {
+        opacity: .5;
+    }
+
+    .decoration-star {
+        left: 2%;
+        font-size: 25px;
+    }
+
+    .decoration-heart {
+        right: 1%;
+        font-size: 28px;
+    }
+
+    .decoration-flower {
+        left: 1%;
+        font-size: 25px;
+    }
+
+    .decoration-sparkle {
+        right: 4%;
+        font-size: 22px;
+    }
+
+    .gallery-soundtrack {
+        padding: 75px 7%;
+    }
+
+    .soundtrack-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 22px;
+    }
+
+    .soundtrack-art {
+        margin: 0 auto;
+    }
+
+    .soundtrack-info h3 {
+        font-size: 27px;
+    }
+
+    .soundtrack-info audio {
+        margin-top: 15px;
+    }
+
+    .gallery-closing {
+        padding: 70px 7% 85px;
+    }
+
+    .footer-inner {
+        padding: 25px 0;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .memory-lightbox {
+        padding: 15px;
+    }
+
+    .memory-popup {
+        width: 95%;
+        padding: 12px 12px 18px;
+    }
+
+    .memory-close {
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 380px) {
+    .journal-page {
+        padding-left: 24px;
+        padding-right: 10px;
+    }
+
+    .journal-photo img {
+        height: 125px;
+    }
+
+    .photo-caption {
+        font-size: 8px;
+    }
+
+    .journal-controls {
+        gap: 7px;
+    }
+
+    .journal-nav-button {
+        padding: 11px 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
